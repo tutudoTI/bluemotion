@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido - BlueMotion Sports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>BlueMotion Sports</h1>
+</header>
+
+<nav>
+    <a href="index.html">Catálogo</a>
+    <a href="clientes.html">Clientes</a>
+    <a href="transacao.html">Pedido</a>
+</nav>
+
+<main>
+    <h2>Pedido</h2>
+
+    <form action="processa.php" method="POST">
+        <label>Cliente</label>
+        <input type="text" name="cliente" required>
+
+        <label>Produto</label>
+        <select name="produto" id="produto">
+            <option value="79.90">Camisa - R$79,90</option>
+            <option value="199.90">Tênis - R$199,90</option>
+        </select>
+
+        <label>Quantidade</label>
+        <input type="number" name="quantidade" id="qtd" value="1">
+
+        <p>Total: R$ <span id="total">0.00</span></p>
+
+        <input type="hidden" name="total" id="totalInput">
+
+        <button type="submit">Finalizar Pedido</button>
+    </form>
+</main>
+
+<footer>
+    <p>© 2026 BlueMotion Sports</p>
+</footer>
+
+</div>
+
+<script>
+function calcular() {
+    let preco = document.getElementById("produto").value;
+    let qtd = document.getElementById("qtd").value;
+    let total = preco * qtd;
+
+    document.getElementById("total").innerText = total.toFixed(2);
+    document.getElementById("totalInput").value = total.toFixed(2);
+}
+
+document.getElementById("produto").addEventListener("change", calcular);
+document.getElementById("qtd").addEventListener("input", calcular);
+
+calcular();
+</script>
+
+</body>
+</html>
